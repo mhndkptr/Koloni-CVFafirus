@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowRight, FiMenu, FiX } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo/logo-cvfafirus.jpg";
 import { useAuth } from "../../context/AuthContext";
 import { ThemeToggle } from "../ui/ThemeToggle";
@@ -12,33 +12,57 @@ const navItems = [
   { label: "Layanan", path: "/layanan" },
   { label: "Proyek", path: "/proyek" },
   { label: "Galeri", path: "/galeri" },
+  { label: "Kontak", path: "/kontak" },
+  { label: "Konsultasi", path: "/konsultasi" },
 ];
 
 export function Navbar() {
   const { isLoggedIn } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isHomeTop = location.pathname === "/" && !scrolled;
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 48);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-primary)]/90 backdrop-blur-xl">
+      <header
+        className={`fixed left-0 right-0 top-0 z-30 transition-all duration-500 ${
+          scrolled
+            ? "border-b border-[var(--border)] bg-[var(--bg-primary)]/90 shadow-sm backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-8">
-          <Link className="inline-flex items-center gap-3 font-extrabold text-[var(--text-primary)] no-underline" to="/">
+          <Link className={`inline-flex items-center gap-3 font-extrabold no-underline ${isHomeTop ? "text-white" : "text-[var(--text-primary)]"}`} to="/">
             <img className="h-11 w-11 rounded-lg object-cover" src={logo} alt="CV Fafirus" />
             <span>CV Fafirus</span>
           </Link>
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-6 xl:flex">
             {navItems.map((item) => (
-              <Link className="text-xs font-bold uppercase text-[var(--text-secondary)] no-underline transition hover:text-[var(--accent-2)]" key={item.path} to={item.path}>
+              <Link
+                className={`text-xs font-bold uppercase no-underline transition hover:text-[var(--accent-2)] ${
+                  isHomeTop ? "text-white/75 hover:text-white" : "text-[var(--text-secondary)]"
+                }`}
+                key={item.path}
+                to={item.path}
+              >
                 {item.label}
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <Link className="hidden items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2 text-xs font-black uppercase text-[var(--text-primary)] no-underline transition hover:-translate-y-0.5 md:inline-flex" to={isLoggedIn ? "/admin" : "/login"}>
+            <Link className={`hidden items-center gap-2 rounded-lg border px-4 py-2 text-xs font-black uppercase no-underline transition hover:-translate-y-0.5 md:inline-flex ${isHomeTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`} to={isLoggedIn ? "/admin" : "/login"}>
               {isLoggedIn ? "Admin" : "Masuk"} <FiArrowRight />
             </Link>
-            <button className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] lg:hidden" type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+            <button className={`grid h-10 w-10 place-items-center rounded-lg border xl:hidden ${isHomeTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`} type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu">
               <FiMenu />
             </button>
           </div>
