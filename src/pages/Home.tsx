@@ -31,11 +31,36 @@ const heroVisuals = [
 ];
 
 const services = [
-  { title: "Arsitektur Residensial", icon: FiHome },
-  { title: "Desain Interior", icon: FiLayers },
-  { title: "Bangunan Komersial", icon: FiTool },
-  { title: "Renovasi Bangunan", icon: FiRefreshCw },
-  { title: "Perencanaan Lansekap", icon: FiMap },
+  {
+    title: "Arsitektur Residensial",
+    description: "Perencanaan hunian yang nyaman, fungsional, dan sesuai karakter keluarga.",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85",
+    icon: FiHome,
+  },
+  {
+    title: "Desain Interior",
+    description: "Konsep ruang, material, pencahayaan, dan furnitur untuk pengalaman interior yang matang.",
+    image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85",
+    icon: FiLayers,
+  },
+  {
+    title: "Bangunan Komersial",
+    description: "Rancangan ruang usaha yang membantu operasional, brand, dan pengalaman pelanggan.",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
+    icon: FiTool,
+  },
+  {
+    title: "Renovasi Bangunan",
+    description: "Transformasi ruang lama menjadi lebih efisien, segar, dan siap digunakan kembali.",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
+    icon: FiRefreshCw,
+  },
+  {
+    title: "Perencanaan Lansekap",
+    description: "Pengolahan area luar agar bangunan, vegetasi, dan aktivitas terasa menyatu.",
+    image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=85",
+    icon: FiMap,
+  },
 ];
 
 const mainServices = [
@@ -327,26 +352,70 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             kicker="Layanan Kami"
-            title="Lima layanan yang ditawarkan"
+            title="Kategori layanan yang ditawarkan"
           />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
             {services.map((item, index) => {
               const Icon = item.icon;
               return (
                 <motion.article
-                  className="rounded-lg bg-[var(--bg-card)] p-6 shadow-[var(--shadow)]"
+                  className="group overflow-hidden rounded-lg bg-[var(--bg-card)] shadow-[var(--shadow)]"
                   key={item.title}
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
+                  whileHover={{ y: -8 }}
                 >
-                  <Icon className="mb-10 text-3xl text-[var(--accent)]" />
-                  <h3 className="text-lg font-black">{item.title}</h3>
+                  <div className="relative overflow-hidden">
+                    <img
+                      className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
+                      src={item.image}
+                      alt={`Contoh output ${item.title}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#061211]/55 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-4 grid h-10 w-10 place-items-center rounded-lg bg-white/90 text-[#146A87] shadow-lg">
+                      <Icon />
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-black text-[var(--text-primary)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {item.description}
+                    </p>
+                  </div>
                 </motion.article>
               );
             })}
           </div>
+          <motion.div
+            className="mt-6 grid gap-6 rounded-lg border border-[var(--border)] bg-gradient-to-br from-[#377E36] to-[#146A87] p-7 text-white md:grid-cols-[1fr_auto] md:items-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div>
+              <p className="m-0 text-xs font-black uppercase text-white/55">
+                Kebutuhan Khusus
+              </p>
+              <h3 className="mt-2 text-2xl font-black">
+                Punya scope berbeda atau ingin negosiasi paket layanan?
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/72">
+                Kami bisa menyesuaikan lingkup pekerjaan, tahapan pembayaran,
+                output desain, kebutuhan VR, dan durasi pekerjaan sesuai
+                prioritas proyek Anda.
+              </p>
+            </div>
+            <Link
+              className="inline-flex items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-xs font-black uppercase text-[#10251f] no-underline transition hover:-translate-y-0.5"
+              to="/konsultasi"
+            >
+              Diskusi Konsultasi <FiArrowRight />
+            </Link>
+          </motion.div>
         </div>
       </section>
 
