@@ -47,9 +47,9 @@ export function Navbar() {
             <img
               className="h-11 w-11 rounded-lg object-cover"
               src={logo}
-              alt="CV Fafirus"
+              alt="CV. Fafirus Jaya Berkah"
             />
-            <span>CV Fafirus</span>
+            <span>CV. Fafirus Jaya Berkah</span>
           </Link>
           <nav className="hidden items-center gap-6 xl:flex">
             {navItems.map((item) => (

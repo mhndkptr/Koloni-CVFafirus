@@ -3,10 +3,26 @@ import { FiCpu, FiPenTool, FiTrendingUp, FiUsers } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
 
 const leaders = [
-  { title: "Direktur", text: "Mengawal arah bisnis, standar layanan, dan relasi strategis.", icon: FiUsers },
-  { title: "Principal Desain Interior", text: "Menerjemahkan kebutuhan pengguna menjadi pengalaman ruang.", icon: FiPenTool },
-  { title: "Principal Estimator", text: "Menyusun estimasi biaya dan cakupan pekerjaan secara transparan.", icon: FiTrendingUp },
-  { title: "Principal Teknologi Interior", text: "Akhmadi, S.T., M.Ds. memimpin integrasi teknologi dan VR.", icon: FiCpu },
+  {
+    title: "Direktur",
+    text: "Mengawal arah bisnis, standar layanan, dan relasi strategis.",
+    icon: FiUsers,
+  },
+  {
+    title: "Principal Desain Interior",
+    text: "Menerjemahkan kebutuhan pengguna menjadi pengalaman ruang.",
+    icon: FiPenTool,
+  },
+  {
+    title: "Principal Estimator",
+    text: "Menyusun estimasi biaya dan cakupan pekerjaan secara transparan.",
+    icon: FiTrendingUp,
+  },
+  {
+    title: "Principal Teknologi Interior",
+    text: "Akhmadi, S.T., M.Ds. memimpin integrasi teknologi dan VR.",
+    icon: FiCpu,
+  },
 ];
 
 export default function About() {
@@ -14,10 +30,19 @@ export default function About() {
     <section className="px-6 py-28 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-            <SectionHeading kicker="Tentang" title="Studio interior dengan presisi desain dan teknologi" />
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+          >
+            <SectionHeading
+              kicker="Tentang"
+              title="Studio interior dengan presisi desain dan teknologi"
+            />
             <p className="max-w-xl text-[var(--text-secondary)]">
-              CV Fafirus membantu klien menghubungkan ide desain, perhitungan biaya, pekerjaan lapangan, dan presentasi VR dalam satu proses yang mudah dipahami.
+              CV. Fafirus Jaya Berkah membantu klien menghubungkan ide desain,
+              perhitungan biaya, pekerjaan lapangan, dan presentasi VR dalam
+              satu proses yang mudah dipahami.
             </p>
           </motion.div>
           <motion.img
@@ -43,7 +68,9 @@ export default function About() {
               >
                 <Icon className="mb-8 text-2xl text-[var(--accent-2)]" />
                 <h3 className="text-lg font-black">{item.title}</h3>
-                <p className="mt-3 text-sm text-[var(--text-secondary)]">{item.text}</p>
+                <p className="mt-3 text-sm text-[var(--text-secondary)]">
+                  {item.text}
+                </p>
               </motion.article>
             );
           })}

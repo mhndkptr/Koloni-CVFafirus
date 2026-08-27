@@ -59,9 +59,11 @@ export function Footer() {
                 alt="CV Fafirus"
               />
               <div>
-                <p className="m-0 text-xl font-black">CV Fafirus</p>
+                <p className="m-0 text-xl font-black">
+                  CV. Fafirus Jaya Berkah
+                </p>
                 <p className="m-0 text-xs font-black uppercase text-[var(--accent-2)]">
-                  Interior Technology
+                  Multibidang, Barang dan Jasa
                 </p>
               </div>
             </Link>

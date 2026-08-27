@@ -17,29 +17,17 @@ import {
 } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
 
-const slides = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1800&q=90",
-    label: "Interior Experience",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1800&q=90",
-    label: "Design and Built",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90",
-    label: "VR Presentation",
-  },
-];
-
 const stats = [
   ["5+", "Tahun pengalaman"],
   ["80+", "Total proyek"],
   ["12+", "Mitra dan kolaborator"],
   ["3", "Lini layanan utama"],
+];
+
+const heroVisuals = [
+  "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85",
 ];
 
 const services = [
@@ -122,112 +110,175 @@ const testimonials = [
 ];
 
 export default function Home() {
-  const [current, setCurrent] = useState(0);
+  const [activeVisual, setActiveVisual] = useState(0);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setCurrent((value) => (value + 1) % slides.length);
-    }, 5200);
+      setActiveVisual((current) => (current + 1) % heroVisuals.length);
+    }, 4200);
     return () => window.clearInterval(interval);
   }, []);
 
   return (
     <>
-      <section className="relative h-screen min-h-[680px] overflow-hidden">
-        {slides.map((slide, index) => (
-          <motion.div
-            key={slide.label}
-            className="absolute inset-0"
-            initial={false}
-            animate={{
-              opacity: current === index ? 1 : 0,
-              scale: current === index ? 1 : 1.06,
-            }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
-          >
-            <img
-              className="h-full w-full object-cover"
-              src={slide.image}
-              alt={slide.label}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-          </motion.div>
-        ))}
+      <section className="relative min-h-screen overflow-hidden bg-[#061211] px-6 pt-28 text-white lg:px-8">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(88,184,93,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(67,166,198,0.08)_1px,transparent_1px)] bg-[size:64px_64px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(55,126,54,0.22),transparent_34%,rgba(20,106,135,0.2)_68%,transparent)]" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#061211] to-transparent" />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-20 text-white lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-5 flex items-center gap-3"
-          >
-            <span className="h-px w-9 bg-[#8DE08C]" />
-            <span className="text-xs font-black uppercase tracking-wide text-white/60">
-              CV. FAFIRUS JAYA BERKAH
-            </span>
-          </motion.div>
-          {["Ruang", "yang", "Terukur"].map((line, index) => (
-            <div
-              className={`overflow-hidden ${index === 1 ? "pl-12 md:pl-24" : ""}`}
-              key={line}
+        <div className="relative z-10 mx-auto grid min-h-[calc(100vh-8rem)] max-w-7xl gap-12 pb-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-xl"
             >
-              <motion.h1
-                className={`font-serif text-6xl font-normal leading-none md:text-8xl lg:text-[10rem] ${index === 1 ? "italic" : ""}`}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{
-                  duration: 1,
-                  delay: index * 0.1,
-                  ease: "easeOut",
-                }}
-              >
-                {line}
-              </motion.h1>
-            </div>
-          ))}
-          <motion.div
-            className="mt-8 flex flex-col gap-7 md:flex-row md:items-end md:gap-16"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.6 }}
-          >
-            <p className="max-w-sm text-sm leading-relaxed text-white/65">
-              Desain interior, arsitektur, renovasi, lansekap, dan presentasi VR
-              untuk membantu klien memahami ruang sebelum proyek berjalan.
-            </p>
-            <div className="flex flex-wrap gap-3">
+              <span className="h-2 w-2 rounded-full bg-[#8DE08C] shadow-[0_0_18px_rgba(141,224,140,0.8)]" />
+              <span className="text-xs font-black uppercase tracking-wide text-white/65">
+                CV. FAFIRUS JAYA BERKAH
+              </span>
+            </motion.div>
+
+            <motion.h1
+              className="max-w-4xl font-serif text-5xl font-normal leading-[0.96] md:text-7xl lg:text-8xl"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: "easeOut" }}
+            >
+              Interior presisi untuk ruang masa depan.
+            </motion.h1>
+
+            <motion.p
+              className="mt-7 max-w-xl text-base leading-relaxed text-white/66 md:text-lg"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.25 }}
+            >
+              Kami menggabungkan arsitektur, desain interior, estimasi, dan
+              presentasi VR agar konsep ruang dapat dilihat, dihitung, dan
+              disepakati lebih cepat.
+            </motion.p>
+
+            <motion.div
+              className="mt-9 flex flex-wrap gap-3"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.38 }}
+            >
               <Link
-                className="inline-flex items-center gap-3 rounded-lg bg-white px-6 py-4 text-xs font-black uppercase text-[#10251f] no-underline transition hover:bg-[#8DE08C]"
+                className="inline-flex items-center gap-3 rounded-lg bg-gradient-to-br from-[#377E36] to-[#146A87] px-6 py-4 text-xs font-black uppercase text-white no-underline shadow-[0_18px_50px_rgba(20,106,135,0.28)] transition hover:-translate-y-0.5"
                 to="/konsultasi"
               >
-                Konsultasi <FiArrowRight />
+                Mulai Konsultasi <FiArrowRight />
               </Link>
               <Link
-                className="inline-flex items-center gap-3 rounded-lg border border-white/40 px-6 py-4 text-xs font-black uppercase text-white no-underline transition hover:bg-white hover:text-[#10251f]"
-                to="/proyek"
+                className="inline-flex items-center gap-3 rounded-lg border border-white/15 bg-white/5 px-6 py-4 text-xs font-black uppercase text-white no-underline backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white hover:text-[#10251f]"
+                to="/layanan"
               >
-                Lihat Proyek
+                Jelajahi Layanan
               </Link>
+            </motion.div>
+
+            <motion.div
+              className="mt-10 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            >
+              {[
+                ["80+", "Proyek"],
+                ["VR", "Ready"],
+                ["5", "Layanan"],
+              ].map(([value, label]) => (
+                <div className="bg-[#061211]/70 p-4" key={label}>
+                  <p className="m-0 font-serif text-3xl text-[#8DE08C]">
+                    {value}
+                  </p>
+                  <p className="m-0 mt-1 text-xs font-black uppercase text-white/45">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="relative min-h-[520px]"
+            initial={{ opacity: 0, x: 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
+          >
+            <div className="absolute inset-x-8 top-10 h-[420px] rounded-[28px] border border-white/10 bg-white/5 backdrop-blur-xl" />
+            <div className="absolute right-0 top-0 h-[460px] w-[82%] overflow-hidden rounded-[28px] shadow-2xl">
+              {heroVisuals.map((image, index) => (
+                <motion.img
+                  className="absolute inset-0 h-full w-full object-cover"
+                  key={image}
+                  src={image}
+                  alt={`Interior futuristik CV Fafirus ${index + 1}`}
+                  initial={false}
+                  animate={{
+                    opacity: activeVisual === index ? 1 : 0,
+                    scale: activeVisual === index ? 1 : 1.08,
+                    y: activeVisual === index ? [0, -10, 0] : 0,
+                  }}
+                  transition={{
+                    opacity: { duration: 0.9, ease: "easeInOut" },
+                    scale: { duration: 1.2, ease: "easeInOut" },
+                    y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+                  }}
+                />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061211]/45 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 flex gap-2">
+                {heroVisuals.map((image, index) => (
+                  <button
+                    className={`h-1 rounded-full transition-all ${activeVisual === index ? "w-10 bg-[#8DE08C]" : "w-4 bg-white/35"}`}
+                    key={image}
+                    type="button"
+                    onClick={() => setActiveVisual(index)}
+                    aria-label={`Hero visual ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="hidden">
+              <FiMonitor className="mb-6 text-3xl text-[#43A6C6]" />
+              <p className="text-xs font-black uppercase text-white/45">
+                VR Preview
+              </p>
+              <p className="mt-2 text-2xl font-black text-white">
+                360° Interior
+              </p>
+              <p className="mt-2 text-sm text-white/55">
+                Simulasi ruang sebelum produksi.
+              </p>
+            </div>
+            <div className="absolute bottom-12 right-8 w-64 rounded-2xl border border-white/12 bg-white/10 p-5 shadow-2xl backdrop-blur-xl">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="text-xs font-black uppercase text-white/45">
+                  Estimate Engine
+                </span>
+                <FiCpu className="text-[#8DE08C]" />
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-[#8DE08C] to-[#43A6C6]"
+                  initial={{ width: "24%" }}
+                  animate={{ width: "82%" }}
+                  transition={{ duration: 1.2, delay: 0.8, ease: "easeOut" }}
+                />
+              </div>
+              <p className="mt-4 text-sm text-white/65">
+                Biaya, luas, dan output VR dalam satu alur.
+              </p>
+            </div>
+            <div className="absolute bottom-4 left-16 flex items-center gap-3 rounded-full border border-white/10 bg-[#081a18]/70 px-4 py-3 text-sm text-white/70 backdrop-blur-xl">
+              <span className="h-2 w-2 rounded-full bg-[#8DE08C]" />
+              Design system active
             </div>
           </motion.div>
-        </div>
-
-        <div className="absolute bottom-10 right-6 z-10 flex flex-col items-end gap-3 text-white lg:right-8">
-          <p className="font-mono text-xs text-white/50">
-            {slides[current].label}
-          </p>
-          <div className="flex gap-2">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.label}
-                className={`h-0.5 transition-all ${current === index ? "w-10 bg-[#8DE08C]" : "w-4 bg-white/35"}`}
-                type="button"
-                onClick={() => setCurrent(index)}
-                aria-label={`Slide ${index + 1}`}
-              />
-            ))}
-          </div>
         </div>
       </section>
 
@@ -239,10 +290,11 @@ export default function Home() {
           />
           <div>
             <p className="text-lg leading-relaxed text-[var(--text-secondary)]">
-              CV Fafirus membantu pemilik rumah, bisnis, dan institusi merancang
-              ruang yang fungsional, terukur, dan mudah divisualisasikan. Kami
-              menggabungkan desain interior, arsitektur, estimasi, serta
-              presentasi VR agar keputusan proyek lebih matang sejak awal.
+              CV. Fafirus Jaya Berkah membantu pemilik rumah, bisnis, dan
+              institusi merancang ruang yang fungsional, terukur, dan mudah
+              divisualisasikan. Kami menggabungkan desain interior, arsitektur,
+              estimasi, serta presentasi VR agar keputusan proyek lebih matang
+              sejak awal.
             </p>
             <Link
               className="mt-6 inline-flex items-center gap-3 rounded-lg bg-gradient-to-br from-[#377E36] to-[#146A87] px-5 py-3 text-sm font-black uppercase text-white no-underline"
