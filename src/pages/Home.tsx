@@ -65,27 +65,63 @@ const services = [
 
 const mainServices = [
   {
-    title: "VR App .exe",
+    title: "VR App .EXE",
     price: "Rp 10.000/m2",
     note: "Minimum Rp 1.000.000",
+    description:
+      "Aplikasi VR untuk PC/Laptop. Jalankan via Oculus Link, full immersive walkthrough tanpa batas.",
+    features: [
+      "Scene VR full immersive",
+      "Navigasi teleport & joystick",
+      "Lighting & shadow realistis",
+      "File .exe final + installer",
+      "1x revisi minor",
+    ],
     icon: FiMonitor,
   },
   {
-    title: "VR App .apk",
+    title: "VR App .APK",
     price: "Rp 25.000/m2",
     note: "Minimum Rp 2.500.000",
+    description:
+      "Aplikasi VR untuk Oculus Quest 2 & Quest 3. Wireless, standalone, instalasi mudah.",
+    features: [
+      "Scene VR wireless standalone",
+      "Instalasi via SideQuest",
+      "Kompatibel Quest 2 & Quest 3",
+      "File .apk final",
+      "1x revisi minor",
+    ],
     icon: FiCpu,
   },
   {
-    title: "Sewa Meta Quest 3 + operator",
+    title: "Sewa Oculus",
     price: "Rp 450-500 ribu/hari",
-    note: "Cocok untuk presentasi dan event",
+    note: "Quest 2 atau Quest 3 + operator",
+    description:
+      "Sewa Quest 2 atau Quest 3 untuk presentasi klien, pameran properti, atau event.",
+    features: [
+      "Unit Oculus resmi bergaransi",
+      "Sudah terinstal aplikasi VR",
+      "Panduan pemakaian & setup",
+      "Pengiriman gratis Jabodetabek",
+      "Support teknis selama sewa",
+    ],
     icon: FiBox,
   },
   {
-    title: "Beli Meta Quest 3 dan 3S",
+    title: "Beli Oculus",
     price: "Rp 7jt - 11jt",
-    note: "Range harga perangkat",
+    note: "Quest 2 atau Quest 3 baru resmi",
+    description:
+      "Unit Quest 2 atau Quest 3 baru resmi. Garansi distributor. Gratis ongkir seluruh Indonesia.",
+    features: [
+      "Unit baru resmi bergaransi",
+      "Quest 2 atau Quest 3",
+      "Gratis ongkir seluruh Indonesia",
+      "Setup & instalasi aplikasi VR",
+      "Panduan penggunaan lengkap",
+    ],
     icon: FiStar,
   },
 ];
@@ -421,30 +457,55 @@ export default function Home() {
 
       <section className="px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            kicker="Layanan Utama"
-            title="Harga layanan utama VR"
-          />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              kicker="Layanan Utama"
+              title="Harga layanan utama VR"
+            />
+            <Link
+              className="inline-flex w-fit items-center gap-3 rounded-lg bg-gradient-to-br from-[#377E36] to-[#146A87] px-5 py-3 text-xs font-black uppercase text-white no-underline shadow-[var(--shadow)] transition hover:-translate-y-0.5"
+              to="/layanan"
+            >
+              Kalkulator Harga <FiArrowRight />
+            </Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {mainServices.map((item, index) => {
               const Icon = item.icon;
               return (
                 <motion.article
-                  className="rounded-lg bg-[var(--bg-card)] p-6 shadow-[var(--shadow)]"
+                  className="flex min-h-full flex-col rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-6 shadow-[var(--shadow)]"
                   key={item.title}
                   whileHover={{ y: -8 }}
                 >
-                  <Icon className="mb-8 text-3xl text-[var(--accent-2)]" />
-                  <span className="text-xs font-black uppercase text-[var(--accent)]">
-                    0{index + 1}
-                  </span>
+                  <div className="mb-7 flex items-center justify-between gap-4">
+                    <div className="grid h-12 w-12 place-items-center rounded-lg bg-[var(--bg-elevated)] text-2xl text-[var(--accent-2)]">
+                      <Icon />
+                    </div>
+                    <span className="text-xs font-black uppercase text-[var(--accent)]">
+                      0{index + 1}
+                    </span>
+                  </div>
                   <h3 className="mt-3 text-lg font-black">{item.title}</h3>
-                  <p className="mt-5 text-2xl font-black text-[var(--text-primary)]">
-                    {item.price}
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.description}
                   </p>
-                  <p className="mt-2 text-sm text-[var(--text-secondary)]">
-                    {item.note}
-                  </p>
+                  <div className="my-6 rounded-lg bg-[var(--bg-elevated)] p-4">
+                    <p className="m-0 text-2xl font-black text-[var(--text-primary)]">
+                      {item.price}
+                    </p>
+                    <p className="m-0 mt-1 text-xs font-bold uppercase text-[var(--text-muted)]">
+                      {item.note}
+                    </p>
+                  </div>
+                  <ul className="m-0 mt-auto flex list-none flex-col gap-3 p-0">
+                    {item.features.map((feature) => (
+                      <li className="flex gap-3 text-sm text-[var(--text-secondary)]" key={feature}>
+                        <FiCheckCircle className="mt-0.5 shrink-0 text-[var(--accent)]" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </motion.article>
               );
             })}
