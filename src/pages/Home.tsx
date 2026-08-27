@@ -13,12 +13,15 @@ import {
   FiRefreshCw,
   FiStar,
   FiTool,
-  FiUsers,
+  FiUser,
   FiVolume2,
   FiVolumeX,
 } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
 import dapurGemilangVideo from "../assets/videos/portofolio-dapurGemilang.mp4";
+import telkomUniversityLogo from "../assets/logo/logo-telu.png";
+import koloniArsitekturLogo from "../assets/logo/logo-koloniArsitektur.png";
+import dapurGemilangLogo from "../assets/logo/logo-dapurGemilang.png";
 
 const stats = [
   ["5+", "Tahun pengalaman"],
@@ -257,9 +260,24 @@ function ProjectVideoCard({ project }: { project: (typeof projects)[number] }) {
 }
 
 const partners = [
-  "Telkom University",
-  "PT. Koloni Arsitektur Indonesia",
-  "PT. Dapur Gemilang",
+  {
+    name: "Telkom University",
+    logo: telkomUniversityLogo,
+    logoClassName: "max-h-16 w-[92%] group-hover:scale-105",
+    collaboration: "Mitra pendidikan dan inovasi",
+  },
+  {
+    name: "PT. Koloni Arsitektur Indonesia",
+    logo: koloniArsitekturLogo,
+    logoClassName: "h-36 w-36 scale-125 group-hover:scale-[1.3]",
+    collaboration: "Mitra arsitektur dan perencanaan",
+  },
+  {
+    name: "PT. Dapur Gemilang",
+    logo: dapurGemilangLogo,
+    logoClassName: "h-32 w-32 group-hover:scale-105",
+    collaboration: "Mitra interior dan kitchen experience",
+  },
 ];
 
 const reasons = [
@@ -269,14 +287,18 @@ const reasons = [
 ];
 
 const testimonials = [
-  [
-    "Kolaborasi dengan Fafirus membuat proses review interior jauh lebih jelas.",
-    "Raka, Project Owner",
-  ],
-  [
-    "Estimasi dan visualisasi VR membantu tim kami menyamakan persepsi sejak awal.",
-    "Maya, Business Owner",
-  ],
+  {
+    quote:
+      "Kolaborasi dengan Fafirus membuat proses review interior jauh lebih jelas.",
+    name: "Raka",
+    role: "Project Owner",
+  },
+  {
+    quote:
+      "Estimasi dan visualisasi VR membantu tim kami menyamakan persepsi sejak awal.",
+    name: "Maya",
+    role: "Business Owner",
+  },
 ];
 
 export default function Home() {
@@ -642,14 +664,38 @@ export default function Home() {
             kicker="Mitra Resmi"
             title="Kolaborasi yang memperluas dampak"
           />
-          <div className="grid gap-4 md:grid-cols-3">
-            {partners.map((item) => (
+          <div className="grid gap-5 md:grid-cols-3">
+            {partners.map((partner, index) => (
               <motion.div
-                className="grid min-h-32 place-items-center rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-6 text-center text-lg font-black shadow-[var(--shadow)]"
-                key={item}
-                whileHover={{ scale: 1.02 }}
+                className="group relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-[var(--shadow)]"
+                key={partner.name}
+                whileHover={{ y: -7 }}
+                transition={{ duration: 0.25 }}
               >
-                {item}
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#377E36] to-[#146A87]" />
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="rounded-full border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-1 text-[10px] font-black uppercase text-[var(--accent)]">
+                    Mitra Resmi
+                  </span>
+                  <span className="text-xs font-black text-[var(--text-secondary)]/50">
+                    0{index + 1}
+                  </span>
+                </div>
+                <div className="grid h-40 place-items-center overflow-hidden rounded-md border border-black/5 bg-white p-3 transition duration-300 group-hover:border-[#377E36]/30">
+                  <img
+                    className={`${partner.logoClassName} object-contain transition duration-300`}
+                    src={partner.logo}
+                    alt={`Logo ${partner.name}`}
+                  />
+                </div>
+                <div className="pt-5">
+                  <h3 className="text-lg font-black leading-snug">
+                    {partner.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
+                    {partner.collaboration}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -690,20 +736,44 @@ export default function Home() {
       <section className="px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeading kicker="Testimoni" title="Apa kata mereka" />
-          <div className="grid gap-4 md:grid-cols-2">
-            {testimonials.map(([quote, name]) => (
-              <article
-                className="rounded-lg bg-[var(--bg-card)] p-7 shadow-[var(--shadow)]"
-                key={name}
+          <div className="grid gap-5 md:grid-cols-2">
+            {testimonials.map((testimonial, index) => (
+              <motion.article
+                className="group relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-7 shadow-[var(--shadow)]"
+                key={testimonial.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.35, delay: index * 0.08 }}
               >
-                <FiUsers className="mb-8 text-3xl text-[var(--accent-2)]" />
-                <p className="text-xl leading-relaxed text-[var(--text-primary)]">
-                  "{quote}"
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#377E36] to-[#146A87]" />
+                <span
+                  className="pointer-events-none absolute right-6 top-3 font-serif text-8xl leading-none text-[var(--accent)] opacity-[0.08]"
+                  aria-hidden="true"
+                >
+                  &ldquo;
+                </span>
+                <div className="mb-6 flex items-center gap-1 text-sm text-[#e5a623]" aria-label="Rating 5 dari 5">
+                  {Array.from({ length: 5 }).map((_, starIndex) => (
+                    <FiStar fill="currentColor" key={starIndex} />
+                  ))}
+                </div>
+                <p className="relative min-h-24 text-lg font-semibold leading-8 text-[var(--text-primary)] md:text-xl">
+                  &ldquo;{testimonial.quote}&rdquo;
                 </p>
-                <p className="mt-6 text-sm font-black uppercase text-[var(--text-muted)]">
-                  {name}
-                </p>
-              </article>
+                <div className="mt-7 flex items-center gap-4 border-t border-[var(--border)] pt-5">
+                  <div className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#377E36] to-[#146A87] text-xl text-white shadow-md transition duration-300 group-hover:scale-105">
+                    <FiUser />
+                  </div>
+                  <div>
+                    <h3 className="font-black leading-tight">{testimonial.name}</h3>
+                    <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>

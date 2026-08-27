@@ -28,21 +28,55 @@ const services = [
   "Presentasi VR Interior",
 ];
 
+const marqueeItems = [
+  "Arsitektur Residensial",
+  "Desain Interior",
+  "Design & Build",
+  "Bangunan Komersial",
+  "Renovasi Bangunan",
+  "Perencanaan Lansekap",
+  "VR Interior",
+  "Immersive Walkthrough",
+  "Visualisasi Ruang",
+  "CV Fafirus",
+];
+
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-secondary)]">
-      <div className="border-b border-[var(--border)] py-7">
-        <div className="flex min-w-max animate-[marquee_32s_linear_infinite] gap-8 whitespace-nowrap text-4xl font-black uppercase text-[var(--text-primary)]/10 md:text-6xl">
-          <span>Interior Design</span>
-          <span>Design and Built</span>
-          <span>VR Presentation</span>
-          <span>Landscape Planning</span>
-          <span>CV Fafirus</span>
-          <span>Interior Design</span>
-          <span>Design and Built</span>
-          <span>VR Presentation</span>
+      <div className="relative border-b border-[var(--border)] py-7 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div
+          className="group/marquee flex min-w-max animate-[marquee_40s_linear_infinite] items-center whitespace-nowrap hover:[animation-play-state:paused]"
+          aria-label="Layanan dan keahlian CV Fafirus"
+        >
+          {[...marqueeItems, ...marqueeItems].map((item, index) => {
+            const isBrand = item === "CV Fafirus";
+
+            return (
+              <div
+                className="flex items-center"
+                key={`${item}-${index}`}
+                aria-hidden={index >= marqueeItems.length}
+              >
+                <span
+                  className={`px-6 text-3xl font-black uppercase transition duration-300 md:px-8 md:text-5xl ${
+                    isBrand
+                      ? "bg-gradient-to-r from-[#377E36] to-[#146A87] bg-clip-text text-transparent"
+                      : "text-[var(--text-primary)] opacity-[0.12] group-hover/marquee:opacity-25"
+                  }`}
+                >
+                  {item}
+                </span>
+                <span
+                  className={`size-2.5 shrink-0 rounded-full ${
+                    index % 2 === 0 ? "bg-[#377E36]" : "bg-[#146A87]"
+                  }`}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -144,9 +178,9 @@ export function Footer() {
                 <FiMail className="mt-1 shrink-0 text-[var(--accent-2)]" />
                 <a
                   className="text-[var(--text-secondary)] no-underline hover:text-[var(--accent)]"
-                  href="mailto:hello@cvfafirus.id"
+                  href="mailto:cv.fafirusjayaberkah@gmail.com"
                 >
-                  hello@cvfafirus.id
+                  cv.fafirusjayaberkah@gmail.com
                 </a>
               </li>
               <li className="flex gap-3">
