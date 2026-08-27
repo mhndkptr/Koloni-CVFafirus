@@ -1,31 +1,59 @@
 import { motion } from "framer-motion";
+import { FiCalendar, FiMapPin, FiPlay } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
+import dapurGemilangVideo from "../assets/videos/portofolio-dapurGemilang.mp4";
 
-const projects = [
-  ["Interior Kantor Kolaboratif", "Bandung, Jawa Barat", "100 - 200 Million", "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80"],
-  ["Retail Kitchen Experience", "Bekasi, Jawa Barat", "Lebih dari 200 Million", "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80"],
-  ["Residential Compact Living", "Tangerang Selatan", "50 - 100 Million", "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"],
-  ["Compact Cafe Interior", "Jakarta Selatan", "Under 50 Million", "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80"],
+const featuredProjects = [
+  { client: "PT. Koloni Tri Arsitama", title: "Immersive Workspace Journey", description: "Simulasi VR interior ruang kerja untuk mengeksplorasi tata ruang, material, dan pencahayaan sebelum tahap pembangunan.", video: "https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4" },
+  { client: "PT. Dapur Gemilang", title: "VR Kitchen Experience", description: "Pengalaman virtual interaktif untuk meninjau alur kerja dapur, komposisi furnitur, dan detail ruang sebelum direalisasikan.", video: dapurGemilangVideo },
 ];
 
+const projects = [
+  { title: "Fakultas Ilmu Komunikasi Universitas Padjadjaran (FIKOM UNPAD)", address: "Universitas Padjadjaran", value: 30_000_000, year: "2023", image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Kantor IT Direktorat Perencanaan dan Sistem Informasi (DPSI)", address: "Universitas Padjadjaran", value: 15_000_000, year: "2023", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Taman Infra Direktorat Perencanaan dan Sistem Informasi (DPSI)", address: "Universitas Padjadjaran", value: 15_000_000, year: "2024", image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Restoran Mie Fasol", address: "Jatinangor", value: 60_000_000, year: "2023", image: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Interior Rumah Graha", address: "Cipamokolan", value: 17_000_000, year: "2024", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Perencanaan Rumah Bumi Afaada Greenhill", address: "Cisitu Cimekar, Cimekar", value: 35_000_000, year: "2025", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Interior Rumah Mr. R", address: "Rancaekek", value: 70_000_000, year: "2026", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Interior Rumah Mr. R", address: "Cisaranten", value: 450_000_000, year: "2026", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Interior Rumah Mr. B", address: "Babakan Ciparay", value: 30_000_000, year: "2026", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Arsitektur Rumah Cempaka Arum", address: "Griya Cempaka Arum", value: 300_000_000, year: "2025", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Arsitektur Rumah Cipanghegar", address: "Cipanghegar", value: 200_000_000, year: "2025", image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85" },
+];
+
+const ranges = [
+  { label: "Di bawah Rp50 juta", description: "Perencanaan awal, ruang terpilih, dan pekerjaan dengan lingkup ringkas.", test: (value: number) => value < 50_000_000 },
+  { label: "Rp50–100 juta", description: "Pengembangan interior dan ruang komersial dengan lingkup menengah.", test: (value: number) => value >= 50_000_000 && value <= 100_000_000 },
+  { label: "Rp100–250 juta", description: "Perencanaan arsitektur dengan kebutuhan dan cakupan lebih menyeluruh.", test: (value: number) => value > 100_000_000 && value <= 250_000_000 },
+  { label: "Di atas Rp250 juta", description: "Proyek arsitektur dan interior berskala besar serta detail pekerjaan kompleks.", test: (value: number) => value > 250_000_000 },
+];
+
+const money = (value: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
+
 export default function Projects() {
-  return (
-    <section className="px-6 py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading kicker="Proyek" title="Portofolio berdasarkan range nilai dana" />
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {projects.map(([title, address, range, image]) => (
-            <motion.article className="overflow-hidden rounded-lg bg-[var(--bg-card)] shadow-[var(--shadow)]" key={title} whileHover={{ y: -8 }}>
-              <img className="aspect-[4/3] w-full object-cover" src={image} alt={title} />
-              <div className="p-5">
-                <span className="text-xs font-black uppercase text-[var(--accent)]">{range}</span>
-                <h3 className="mt-3 text-lg font-black">{title}</h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">{address}</p>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+  return <>
+    <section className="px-6 pb-24 pt-28 lg:px-8"><div className="mx-auto max-w-7xl">
+      <SectionHeading kicker="Proyek Unggulan" title="Pengalaman ruang dalam presentasi imersif" />
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        {featuredProjects.map((project, index) => <motion.article className={`group relative overflow-hidden rounded-lg bg-[#071a18] text-white shadow-[var(--shadow)] ${index === 0 ? "min-h-[440px] lg:min-h-[560px]" : "min-h-[400px] lg:mt-16 lg:min-h-[496px]"}`} key={project.client} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .1 }}>
+          <video className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" src={project.video} autoPlay loop muted playsInline preload="metadata" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061613] via-[#061613]/25 to-transparent" />
+          <div className="absolute left-5 top-5 grid size-11 place-items-center rounded-full border border-white/25 bg-black/25 text-lg backdrop-blur-md"><FiPlay /></div>
+          <div className="absolute inset-x-0 bottom-0 p-7 md:p-9"><span className="text-xs font-black uppercase tracking-wider text-[#8DE08C]">VR Interior · {project.client}</span><h2 className={`mt-3 max-w-2xl font-serif font-normal leading-none ${index === 0 ? "text-4xl md:text-6xl" : "text-4xl md:text-5xl"}`}>{project.title}</h2><p className="mt-4 max-w-xl text-sm leading-7 text-white/70">{project.description}</p></div>
+        </motion.article>)}
       </div>
-    </section>
-  );
+    </div></section>
+
+    <section className="bg-[var(--bg-elevated)] px-6 py-24 lg:px-8"><div className="mx-auto max-w-7xl">
+      <SectionHeading kicker="Portofolio Lainnya" title="Proyek berdasarkan rentang nilai dana" />
+      <div className="space-y-16">{ranges.map((range, rangeIndex) => { const rangeProjects = projects.filter(project => range.test(project.value)); return <section key={range.label} aria-labelledby={`range-${rangeIndex}`}>
+        <div className="mb-6 flex flex-col gap-2 border-b border-[var(--border)] pb-5 md:flex-row md:items-end md:justify-between"><div><p className="text-xs font-black uppercase text-[var(--accent)]">Rentang Nilai Dana</p><h2 className="mt-2 text-2xl font-black md:text-3xl" id={`range-${rangeIndex}`}>{range.label}</h2></div><p className="max-w-lg text-sm leading-6 text-[var(--text-secondary)]">{range.description}</p></div>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{rangeProjects.map((project, projectIndex) => <motion.article className="group overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow)]" key={`${project.title}-${project.address}`} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: projectIndex * .05 }} whileHover={{ y: -7 }}>
+          <div className="relative overflow-hidden"><img className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" src={project.image} alt={project.title} loading="lazy" /><span className="absolute right-4 top-4 rounded-full bg-[#071a18]/80 px-3 py-1.5 text-[10px] font-black uppercase text-white backdrop-blur-md">{money(project.value)}</span></div>
+          <div className="p-5"><h3 className="text-lg font-black leading-snug">{project.title}</h3><div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-[var(--text-secondary)]"><span className="inline-flex items-center gap-2"><FiMapPin className="text-[var(--accent-2)]" />{project.address}</span><span className="inline-flex items-center gap-2"><FiCalendar className="text-[var(--accent-2)]" />{project.year}</span></div></div>
+        </motion.article>)}</div>
+      </section>; })}</div>
+    </div></section>
+  </>;
 }

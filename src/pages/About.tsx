@@ -188,9 +188,6 @@ export default function About() {
             </div>
             <div className="relative flex flex-col justify-center p-8 md:p-12 lg:p-14">
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#377E36] to-[#146A87]" />
-              <span className="mb-7 grid size-12 place-items-center rounded-full bg-gradient-to-br from-[#377E36] to-[#146A87] text-xl text-white">
-                <FiCheckCircle />
-              </span>
               <p className="m-0 text-xs font-black uppercase text-[var(--accent-2)]">
                 {director.role}
               </p>
