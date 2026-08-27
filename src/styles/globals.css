@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+:root {
+  --green: #377e36;
+  --blue: #146a87;
+  --accent: #377e36;
+  --accent-2: #146a87;
+  --bg-primary: #f4f8f5;
+  --bg-secondary: #e7f0ed;
+  --bg-card: #ffffff;
+  --bg-elevated: #edf7f5;
+  --text-primary: #10251f;
+  --text-secondary: rgba(16, 37, 31, 0.7);
+  --text-muted: rgba(16, 37, 31, 0.54);
+  --border: rgba(20, 106, 135, 0.16);
+  --shadow: 0 18px 52px rgba(17, 60, 67, 0.1);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] {
+  --accent: #58b85d;
+  --accent-2: #43a6c6;
+  --bg-primary: #081311;
+  --bg-secondary: #0e211f;
+  --bg-card: #132925;
+  --bg-elevated: #183431;
+  --text-primary: #eef8f2;
+  --text-secondary: rgba(238, 248, 242, 0.72);
+  --text-muted: rgba(238, 248, 242, 0.54);
+  --border: rgba(67, 166, 198, 0.22);
+  --shadow: 0 18px 52px rgba(0, 0, 0, 0.28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg-primary); }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.loader { display: grid; place-items: center; padding: 32px; }
+.loader-full { min-height: 100vh; }
+.loader span { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
