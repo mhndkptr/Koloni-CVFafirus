@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { ScrollToTop } from "../ui/ScrollToTop";
+import { ChatbotWidget } from "../chatbot/ChatbotWidget";
 
 export function Layout() {
   return (
@@ -15,6 +16,7 @@ export function Layout() {
       </main>
       <Footer />
       <ScrollToTop />
+      <ChatbotWidget />
     </div>
   );
 }

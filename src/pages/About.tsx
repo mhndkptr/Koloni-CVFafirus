@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FiCalendar, FiCheckCircle } from "react-icons/fi";
+import { FiCalendar } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
 
 const companyStats = [
