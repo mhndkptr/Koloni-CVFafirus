@@ -126,7 +126,7 @@ export default function Services() {
             </div>
             <Link
               className="inline-flex items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-xs font-black uppercase text-[#10251f] no-underline transition hover:-translate-y-0.5 hover:bg-[#8DE08C]"
-              to="/konsultasi"
+              to="/kontak"
             >
               Diskusi Konsultasi <FiArrowRight />
             </Link>
@@ -199,7 +199,7 @@ export default function Services() {
           </div>
           <Link
             className="inline-flex w-fit items-center gap-3 rounded-lg bg-white px-6 py-4 text-xs font-black uppercase text-[#10251f] no-underline transition hover:bg-[#8DE08C]"
-            to="/konsultasi"
+            to="/kontak"
           >
             Jadwalkan Konsultasi <FiArrowRight />
           </Link>

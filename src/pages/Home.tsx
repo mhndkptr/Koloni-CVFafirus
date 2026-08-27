@@ -370,7 +370,7 @@ export default function Home() {
             >
               <Link
                 className="inline-flex items-center gap-3 rounded-lg bg-gradient-to-br from-[#377E36] to-[#146A87] px-6 py-4 text-xs font-black uppercase text-white no-underline shadow-[0_18px_50px_rgba(20,106,135,0.28)] transition hover:-translate-y-0.5"
-                to="/konsultasi"
+                to="/kontak"
               >
                 Mulai Konsultasi <FiArrowRight />
               </Link>
@@ -588,7 +588,7 @@ export default function Home() {
             </div>
             <Link
               className="inline-flex items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-xs font-black uppercase text-[#10251f] no-underline transition hover:-translate-y-0.5"
-              to="/konsultasi"
+              to="/kontak"
             >
               Diskusi Konsultasi <FiArrowRight />
             </Link>
@@ -807,7 +807,7 @@ export default function Home() {
           </h2>
           <Link
             className="mt-8 inline-flex items-center gap-3 rounded-lg bg-white px-6 py-4 text-xs font-black uppercase text-[#10251f] no-underline transition hover:bg-[#8DE08C]"
-            to="/konsultasi"
+            to="/kontak"
           >
             Jadwalkan Konsultasi <FiArrowRight />
           </Link>

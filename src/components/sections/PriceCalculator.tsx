@@ -223,7 +223,7 @@ export function PriceCalculator() {
           </p>
           <Link
             className="inline-flex items-center gap-3 rounded-lg bg-white px-6 py-4 text-xs font-black uppercase text-[#10251f] no-underline transition hover:bg-[#8DE08C]"
-            to="/konsultasi"
+            to="/kontak"
           >
             Dapatkan Penawaran Resmi <FiArrowRight />
           </Link>

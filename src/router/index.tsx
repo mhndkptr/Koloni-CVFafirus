@@ -11,7 +11,6 @@ const Services = lazy(() => import("../pages/Services"));
 const Projects = lazy(() => import("../pages/Projects"));
 const Gallery = lazy(() => import("../pages/Gallery"));
 const Contact = lazy(() => import("../pages/Contact"));
-const Consultation = lazy(() => import("../pages/Consultation"));
 const Login = lazy(() => import("../pages/Login"));
 const AdminLayout = lazy(() => import("../pages/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));
@@ -37,7 +36,7 @@ const router = createBrowserRouter([
       { path: "proyek", element: withSuspense(<Projects />) },
       { path: "galeri", element: withSuspense(<Gallery />) },
       { path: "kontak", element: withSuspense(<Contact />) },
-      { path: "konsultasi", element: withSuspense(<Consultation />) },
+      { path: "konsultasi", element: <Navigate to="/kontak" replace /> },
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   },

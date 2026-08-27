@@ -13,7 +13,6 @@ const navItems = [
   { label: "Proyek", path: "/proyek" },
   { label: "Galeri", path: "/galeri" },
   { label: "Kontak", path: "/kontak" },
-  { label: "Konsultasi", path: "/konsultasi" },
 ];
 
 export function Navbar() {

@@ -109,7 +109,7 @@ export function Footer() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 className="inline-flex items-center gap-3 rounded-lg bg-gradient-to-br from-[#377E36] to-[#146A87] px-5 py-3 text-xs font-black uppercase text-white no-underline transition hover:-translate-y-0.5"
-                to="/konsultasi"
+                to="/kontak"
               >
                 Mulai Konsultasi <FiArrowRight />
               </Link>
