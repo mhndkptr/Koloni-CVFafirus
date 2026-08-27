@@ -8,7 +8,7 @@ import {
   FiPhone,
   FiYoutube,
 } from "react-icons/fi";
-import logo from "../../assets/logo/logo-cvfafirus.jpg";
+import logo from "../../assets/logo/logo-fafirus.png";
 
 const navLinks = [
   { label: "Beranda", to: "/" },
