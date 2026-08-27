@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -14,8 +14,11 @@ import {
   FiStar,
   FiTool,
   FiUsers,
+  FiVolume2,
+  FiVolumeX,
 } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
+import dapurGemilangVideo from "../assets/videos/portofolio-dapurGemilang.mp4";
 
 const stats = [
   ["5+", "Tahun pengalaman"],
@@ -127,25 +130,131 @@ const mainServices = [
 ];
 
 const projects = [
-  [
-    "Interior Kantor Kolaboratif",
-    "Bandung",
-    "100 - 200 Million",
-    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-  ],
-  [
-    "Retail Kitchen Experience",
-    "Bekasi",
-    "Lebih dari 200 Million",
-    "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80",
-  ],
-  [
-    "Residential Compact Living",
-    "Tangerang Selatan",
-    "50 - 100 Million",
-    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-  ],
+  {
+    client: "PT. Koloni Tri Arsitama",
+    title: "Immersive Workspace Journey",
+    description:
+      "Simulasi VR interior ruang kerja yang membantu tim mengeksplorasi tata ruang, material, dan suasana pencahayaan sebelum tahap pembangunan.",
+    video: "https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",
+  },
+  {
+    client: "PT. Dapur Gemilang",
+    title: "VR Kitchen Experience",
+    description:
+      "Pengalaman virtual interaktif untuk meninjau alur kerja dapur, komposisi furnitur, dan detail ruang secara imersif sebelum direalisasikan.",
+    video: dapurGemilangVideo,
+  },
 ];
+
+function ProjectVideoCard({ project }: { project: (typeof projects)[number] }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hideVolumeTimer = useRef<number | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [volume, setVolume] = useState(0.5);
+  const [showVolume, setShowVolume] = useState(false);
+
+  const showVolumeControl = () => {
+    if (hideVolumeTimer.current !== null) {
+      window.clearTimeout(hideVolumeTimer.current);
+    }
+    setShowVolume(true);
+  };
+
+  const scheduleVolumeHide = () => {
+    hideVolumeTimer.current = window.setTimeout(() => {
+      setShowVolume(false);
+    }, 500);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (hideVolumeTimer.current !== null) {
+        window.clearTimeout(hideVolumeTimer.current);
+      }
+    };
+  }, []);
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) videoRef.current.muted = nextMuted;
+  };
+
+  const changeVolume = (value: number) => {
+    setVolume(value);
+    if (videoRef.current) videoRef.current.volume = value;
+  };
+
+  return (
+    <motion.article
+      className="group overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow)]"
+      whileHover={{ y: -8 }}
+    >
+      <div className="relative aspect-video overflow-hidden bg-black">
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          src={project.video}
+          autoPlay
+          loop
+          muted={isMuted}
+          playsInline
+          preload="metadata"
+          onLoadedMetadata={(event) => {
+            event.currentTarget.volume = volume;
+          }}
+        />
+        <div
+          className="absolute bottom-4 right-4 flex flex-col items-center text-white"
+          onMouseEnter={showVolumeControl}
+          onMouseLeave={scheduleVolumeHide}
+          onFocus={showVolumeControl}
+          onBlur={scheduleVolumeHide}
+        >
+          <div
+            className={`absolute bottom-12 flex flex-col items-center gap-3 rounded-lg border border-white/20 bg-black/65 px-3 py-3 shadow-xl backdrop-blur-md transition duration-200 ${
+              showVolume
+                ? "pointer-events-auto translate-y-0 opacity-100"
+                : "pointer-events-none translate-y-2 opacity-0"
+            }`}
+          >
+            <span className="text-xs font-bold tabular-nums">
+              {Math.round(volume * 100)}%
+            </span>
+            <input
+              className="h-24 w-4 cursor-pointer accent-[#58a957] [direction:rtl] [writing-mode:vertical-lr]"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={volume}
+              onChange={(event) => changeVolume(Number(event.target.value))}
+              aria-label={`Volume video ${project.title}`}
+            />
+          </div>
+          <button
+            type="button"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/30 bg-black/55 text-lg shadow-lg backdrop-blur-md transition hover:bg-white hover:text-[#10251f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            onClick={toggleMute}
+            aria-label={isMuted ? "Nyalakan suara" : "Matikan suara"}
+            title={isMuted ? "Nyalakan suara" : "Matikan suara"}
+          >
+            {isMuted ? <FiVolumeX /> : <FiVolume2 />}
+          </button>
+        </div>
+      </div>
+      <div className="p-6">
+        <span className="text-xs font-black uppercase text-[var(--accent)]">
+          VR Interior Pada {project.client}
+        </span>
+        <h3 className="mt-3 text-xl font-black">{project.title}</h3>
+        <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">
+          {project.description}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
 
 const partners = [
   "Telkom University",
@@ -519,28 +628,9 @@ export default function Home() {
             kicker="Proyek Pilihan"
             title="Beberapa pekerjaan pilihan kami"
           />
-          <div className="grid gap-4 md:grid-cols-3">
-            {projects.map(([title, address, range, image]) => (
-              <motion.article
-                className="overflow-hidden rounded-lg bg-[var(--bg-card)] shadow-[var(--shadow)]"
-                key={title}
-                whileHover={{ y: -8 }}
-              >
-                <img
-                  className="aspect-[4/3] w-full object-cover"
-                  src={image}
-                  alt={title}
-                />
-                <div className="p-5">
-                  <span className="text-xs font-black uppercase text-[var(--accent)]">
-                    {range}
-                  </span>
-                  <h3 className="mt-3 text-lg font-black">{title}</h3>
-                  <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                    {address}
-                  </p>
-                </div>
-              </motion.article>
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectVideoCard project={project} key={project.client} />
             ))}
           </div>
         </div>
