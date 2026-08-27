@@ -21,7 +21,9 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const isHomeTop = location.pathname === "/" && !scrolled;
+  const isDarkHeroTop =
+    (location.pathname === "/" || location.pathname === "/tentang") &&
+    !scrolled;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 48);
@@ -41,7 +43,7 @@ export function Navbar() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-8">
           <Link
-            className={`inline-flex items-center gap-3 font-extrabold no-underline ${isHomeTop ? "text-white" : "text-[var(--text-primary)]"}`}
+            className={`inline-flex items-center gap-3 font-extrabold no-underline ${isDarkHeroTop ? "text-white" : "text-[var(--text-primary)]"}`}
             to="/"
           >
             <img
@@ -55,7 +57,7 @@ export function Navbar() {
             {navItems.map((item) => (
               <Link
                 className={`text-xs font-bold uppercase no-underline transition hover:text-[var(--accent-2)] ${
-                  isHomeTop
+                  isDarkHeroTop
                     ? "text-white/75 hover:text-white"
                     : "text-[var(--text-secondary)]"
                 }`}
@@ -69,13 +71,13 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Link
-              className={`hidden items-center gap-2 rounded-lg border px-4 py-2 text-xs font-black uppercase no-underline transition hover:-translate-y-0.5 md:inline-flex ${isHomeTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`}
+              className={`hidden items-center gap-2 rounded-lg border px-4 py-2 text-xs font-black uppercase no-underline transition hover:-translate-y-0.5 md:inline-flex ${isDarkHeroTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`}
               to={isLoggedIn ? "/admin" : "/login"}
             >
               {isLoggedIn ? "Admin" : "Masuk"} <FiArrowRight />
             </Link>
             <button
-              className={`grid h-10 w-10 place-items-center rounded-lg border xl:hidden ${isHomeTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`}
+              className={`grid h-10 w-10 place-items-center rounded-lg border xl:hidden ${isDarkHeroTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`}
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"

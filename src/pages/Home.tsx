@@ -24,7 +24,7 @@ import koloniArsitekturLogo from "../assets/logo/logo-koloniArsitektur.png";
 import dapurGemilangLogo from "../assets/logo/logo-dapurGemilang.png";
 
 const stats = [
-  ["5+", "Tahun pengalaman"],
+  ["3+", "Tahun pengalaman"],
   ["80+", "Total proyek"],
   ["12+", "Mitra dan kolaborator"],
   ["3", "Lini layanan utama"],
@@ -39,32 +39,42 @@ const heroVisuals = [
 const services = [
   {
     title: "Arsitektur Residensial",
-    description: "Perencanaan hunian yang nyaman, fungsional, dan sesuai karakter keluarga.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Perencanaan hunian yang nyaman, fungsional, dan sesuai karakter keluarga.",
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85",
     icon: FiHome,
   },
   {
     title: "Desain Interior",
-    description: "Konsep ruang, material, pencahayaan, dan furnitur untuk pengalaman interior yang matang.",
-    image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Konsep ruang, material, pencahayaan, dan furnitur untuk pengalaman interior yang matang.",
+    image:
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85",
     icon: FiLayers,
   },
   {
     title: "Bangunan Komersial",
-    description: "Rancangan ruang usaha yang membantu operasional, brand, dan pengalaman pelanggan.",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Rancangan ruang usaha yang membantu operasional, brand, dan pengalaman pelanggan.",
+    image:
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
     icon: FiTool,
   },
   {
     title: "Renovasi Bangunan",
-    description: "Transformasi ruang lama menjadi lebih efisien, segar, dan siap digunakan kembali.",
-    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Transformasi ruang lama menjadi lebih efisien, segar, dan siap digunakan kembali.",
+    image:
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
     icon: FiRefreshCw,
   },
   {
     title: "Perencanaan Lansekap",
-    description: "Pengolahan area luar agar bangunan, vegetasi, dan aktivitas terasa menyatu.",
-    image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Pengolahan area luar agar bangunan, vegetasi, dan aktivitas terasa menyatu.",
+    image:
+      "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=85",
     icon: FiMap,
   },
 ];
@@ -631,7 +641,10 @@ export default function Home() {
                   </div>
                   <ul className="m-0 mt-auto flex list-none flex-col gap-3 p-0">
                     {item.features.map((feature) => (
-                      <li className="flex gap-3 text-sm text-[var(--text-secondary)]" key={feature}>
+                      <li
+                        className="flex gap-3 text-sm text-[var(--text-secondary)]"
+                        key={feature}
+                      >
                         <FiCheckCircle className="mt-0.5 shrink-0 text-[var(--accent)]" />
                         <span>{feature}</span>
                       </li>
@@ -754,7 +767,10 @@ export default function Home() {
                 >
                   &ldquo;
                 </span>
-                <div className="mb-6 flex items-center gap-1 text-sm text-[#e5a623]" aria-label="Rating 5 dari 5">
+                <div
+                  className="mb-6 flex items-center gap-1 text-sm text-[#e5a623]"
+                  aria-label="Rating 5 dari 5"
+                >
                   {Array.from({ length: 5 }).map((_, starIndex) => (
                     <FiStar fill="currentColor" key={starIndex} />
                   ))}
@@ -767,7 +783,9 @@ export default function Home() {
                     <FiUser />
                   </div>
                   <div>
-                    <h3 className="font-black leading-tight">{testimonial.name}</h3>
+                    <h3 className="font-black leading-tight">
+                      {testimonial.name}
+                    </h3>
                     <p className="mt-1 text-sm text-[var(--text-secondary)]">
                       {testimonial.role}
                     </p>
