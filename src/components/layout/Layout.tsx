@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
+import { ScrollToTop } from "../ui/ScrollToTop";
 
 export function Layout() {
   return (
@@ -13,6 +14,7 @@ export function Layout() {
         </motion.div>
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }
