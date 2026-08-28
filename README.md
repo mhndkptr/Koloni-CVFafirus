@@ -1,22 +1,5 @@
 # React + TypeScript + Vite
 
-## Deploy ke Hostinger
-
-Project ini harus dijalankan sebagai **Node.js Web App**, bukan hanya di-upload sebagai
-website statis. Server produksi melayani frontend React dan endpoint `POST /api/gemini`.
-
-Konfigurasi deployment:
-
-- Build command: `npm run build`
-- Start command: `npm start`
-- Framework: `Other` (bukan Vite/front-end only)
-- Output directory: `server-dist`
-- Entry file: `server-dist/server.js`
-- Environment variable: `GEMINI_API_KEY=...`
-
-Jangan menambahkan prefix `VITE_` pada API key karena key hanya boleh tersedia di server.
-Setelah mengubah environment variable, lakukan **Apply changes** atau redeploy di hPanel.
-
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
