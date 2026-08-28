@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { generateGeminiReply } from "./server/geminiCore.js";
 
 const port = Number(process.env.PORT) || 3000;
-const distDirectory = fileURLToPath(new URL("./public", import.meta.url));
+const distDirectory = fileURLToPath(new URL(".", import.meta.url));
 const maxRequestBytes = 100_000;
 
 const mimeTypes: Record<string, string> = {
@@ -111,6 +111,11 @@ const server = createServer(async (request, response) => {
   }
 
   if (url.pathname.startsWith("/api/")) {
+    sendJson(response, 404, { error: "NOT_FOUND" });
+    return;
+  }
+
+  if (url.pathname === "/server.js" || url.pathname.startsWith("/server/")) {
     sendJson(response, 404, { error: "NOT_FOUND" });
     return;
   }
