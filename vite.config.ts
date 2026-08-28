@@ -37,5 +37,8 @@ function localGeminiApi(apiKey: string | undefined): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  return { plugins: [react(), localGeminiApi(env.GEMINI_API_KEY)] }
+  return {
+    plugins: [react(), localGeminiApi(env.GEMINI_API_KEY)],
+    build: { outDir: 'server-dist/public' },
+  }
 })

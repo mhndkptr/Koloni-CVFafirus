@@ -9,7 +9,9 @@ Konfigurasi deployment:
 
 - Build command: `npm run build`
 - Start command: `npm start`
-- Entry file (jika diminta): `server-dist/server.js`
+- Framework: `Other` (bukan Vite/front-end only)
+- Output directory: `server-dist`
+- Entry file (jika diminta relatif terhadap output directory): `server.js`
 - Environment variable: `GEMINI_API_KEY=...`
 
 Jangan menambahkan prefix `VITE_` pada API key karena key hanya boleh tersedia di server.

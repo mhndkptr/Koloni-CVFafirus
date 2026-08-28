@@ -1,10 +1,11 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { generateGeminiReply } from "./server/geminiCore.js";
 
 const port = Number(process.env.PORT) || 3000;
-const distDirectory = resolve(process.cwd(), "dist");
+const distDirectory = fileURLToPath(new URL("./public", import.meta.url));
 const maxRequestBytes = 100_000;
 
 const mimeTypes: Record<string, string> = {
