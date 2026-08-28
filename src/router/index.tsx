@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { Layout } from "../components/layout/Layout";
 import { Loader } from "../components/ui/Loader";
+import { RouteLoadingIndicator } from "../components/ui/TopLoadingBar";
 import { useAuth } from "../context/AuthContext";
 import { breadcrumbSchema, organizationSchema, Seo, type SeoProps } from "../components/seo/Seo";
 
@@ -17,7 +18,11 @@ const AdminLayout = lazy(() => import("../pages/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));
 
 function withSuspense(element: ReactNode) {
-  return <Suspense fallback={<Loader fullScreen />}>{element}</Suspense>;
+  return (
+    <Suspense fallback={<><RouteLoadingIndicator /><Loader fullScreen /></>}>
+      {element}
+    </Suspense>
+  );
 }
 
 function seoPage(element: ReactNode, seo: SeoProps) {
