@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 package-lock.json
 dist
+server-dist
 dist-ssr
 *.local
 

@@ -2,11 +2,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { FiCpu, FiMessageCircle, FiRefreshCw, FiSend, FiX } from "react-icons/fi";
 import {
-  askGemini,
-  type ChatMessage as GeminiMessage,
-} from "../../services/geminiService";
+  askChatbot,
+  type ChatMessage,
+} from "../../services/chatbotService";
 
-type Message = GeminiMessage & { id: string; createdAt: string };
+type Message = ChatMessage & { id: string; createdAt: string };
 const STORAGE_KEY = "fafirus-chat-history-v1";
 const greeting: Message = {
   id: "welcome",
@@ -63,7 +63,7 @@ export function ChatbotWidget() {
     setInput("");
     setLoading(true);
     try {
-      const answer = await askGemini(text, history);
+      const answer = await askChatbot(text, history);
       setMessages((current) => [
         ...current,
         {
@@ -74,15 +74,15 @@ export function ChatbotWidget() {
         },
       ]);
     } catch (error) {
-      const missingKey =
-        error instanceof Error && error.message === "API_KEY_MISSING";
+      const unavailable =
+        error instanceof Error && error.message === "CHAT_API_503";
       setMessages((current) => [
         ...current,
         {
           id: crypto.randomUUID(),
           role: "model",
-          text: missingKey
-            ? "Kunci Gemini belum dikonfigurasi. Silakan hubungi pengelola situs."
+          text: unavailable
+            ? "Layanan chatbot belum dikonfigurasi. Silakan hubungi pengelola situs."
             : "Maaf, layanan AI sedang tidak dapat dihubungi. Anda tetap dapat menghubungi tim melalui halaman Kontak atau email cv.fafirusjayaberkah@gmail.com.",
           createdAt: new Date().toISOString(),
         },

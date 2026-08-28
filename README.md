@@ -1,5 +1,16 @@
 # React + TypeScript + Vite
 
+## Konfigurasi API chatbot
+
+Frontend menggunakan backend `koloni-cvfafirus-api` melalui `POST /api/v1/chatbot`.
+Atur base URL backend pada file `.env`:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000
+```
+
+Jika variabel tersebut tidak diisi, aplikasi menggunakan `http://localhost:3000`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
