@@ -11,6 +11,13 @@ VITE_API_BASE_URL=http://localhost:3000
 
 Jika variabel tersebut tidak diisi, aplikasi menggunakan `http://localhost:3000`.
 
+## Deployment SPA
+
+Aplikasi menggunakan React Router dengan browser history. Konfigurasi fallback untuk
+Apache (`public/.htaccess`), Netlify/Cloudflare Pages (`public/_redirects`), dan Vercel
+(`vercel.json`) sudah disertakan agar URL seperti `/layanan` dapat dibuka atau di-refresh
+secara langsung tanpa menghasilkan respons 404 dari web server.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
