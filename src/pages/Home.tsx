@@ -18,7 +18,8 @@ import {
   FiVolumeX,
 } from "react-icons/fi";
 import { SectionHeading } from "../components/sections/SectionHeading";
-import dapurGemilangVideo from "../assets/videos/portofolio-dapurGemilang.mp4";
+import koloniArsitekturVideo from "../assets/videos/portfolio-koloniArsitektur.mp4";
+import dapurGemilangVideo from "../assets/videos/portfolio-dapurGemilang.mp4";
 import telkomUniversityLogo from "../assets/logo/logo-telu.png";
 import koloniArsitekturLogo from "../assets/logo/logo-koloniArsitektur.png";
 import dapurGemilangLogo from "../assets/logo/logo-dapurGemilang.png";
@@ -144,11 +145,11 @@ const mainServices = [
 
 const projects = [
   {
-    client: "PT. Koloni Tri Arsitama",
-    title: "Immersive Workspace Journey",
+    client: "PT. Koloni Arsitektur",
+    title: "VR Architectural Tour",
     description:
-      "Simulasi VR interior ruang kerja yang membantu tim mengeksplorasi tata ruang, material, dan suasana pencahayaan sebelum tahap pembangunan.",
-    video: "https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",
+      "Tur virtual arsitektur untuk menampilkan desain bangunan dan ruangannya secara imersif sebelum dibangun.",
+    video: koloniArsitekturVideo,
   },
   {
     client: "PT. Dapur Gemilang",
