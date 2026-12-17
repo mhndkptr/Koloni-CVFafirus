@@ -1,20 +1,34 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiCalendar, FiMapPin, FiPlay } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiMapPin,
+  FiPlay,
+  FiRefreshCw,
+  FiVideoOff,
+} from "react-icons/fi";
+import { InteriorPortfolioSection } from "../components/sections/InteriorPortfolioSection";
 import { SectionHeading } from "../components/sections/SectionHeading";
+import { VideoDemoModal } from "../components/sections/VideoDemoModal";
+import type { VideoPortfolioItem } from "../data/interiorProjects";
 import dapurGemilangVideo from "../assets/videos/portfolio-dapurGemilang.mp4";
 import koloniArsitekturVideo from "../assets/videos/portfolio-koloniArsitektur.mp4";
 
-const featuredProjects = [
+const featuredProjects: VideoPortfolioItem[] = [
   {
+    id: "featured-koloni-arsitektur",
     client: "PT. Koloni Arsitektur",
     title: "VR Architectural Tour",
+    category: "VR Interior",
     description:
       "Tur virtual arsitektur untuk menampilkan desain bangunan dan ruangannya secara imersif sebelum dibangun.",
     video: koloniArsitekturVideo,
   },
   {
+    id: "featured-dapur-gemilang",
     client: "PT. Dapur Gemilang",
     title: "VR Kitchen Experience",
+    category: "VR Interior",
     description:
       "Pengalaman virtual interaktif untuk meninjau alur kerja dapur, komposisi furnitur, dan detail ruang sebelum direalisasikan.",
     video: dapurGemilangVideo,
@@ -146,7 +160,127 @@ const money = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
+type FeaturedVideoStatus = "loading" | "ready" | "error";
+
+function FeaturedProjectCard({
+  project,
+  index,
+  onOpen,
+}: {
+  project: VideoPortfolioItem;
+  index: number;
+  onOpen: () => void;
+}) {
+  const [status, setStatus] = useState<FeaturedVideoStatus>("loading");
+  const [retryCount, setRetryCount] = useState(0);
+
+  const handleRetry = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    setStatus("loading");
+    setRetryCount((count) => count + 1);
+  };
+
+  return (
+    <motion.article
+      className={`group relative cursor-pointer overflow-hidden rounded-lg bg-gradient-to-br from-[#071a18] via-[#0d2d28] to-[#0a2c38] text-white shadow-[var(--shadow)] ${index === 0 ? "min-h-[440px] lg:min-h-[560px]" : "min-h-[400px] lg:mt-16 lg:min-h-[496px]"}`}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onOpen();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Putar video demo ${project.title} untuk ${project.client}`}
+    >
+      {status !== "error" && (
+        <video
+          key={`${project.id}-${retryCount}`}
+          className={`absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03] ${
+            status === "ready" ? "opacity-100" : "opacity-0"
+          }`}
+          src={project.video}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          onLoadedData={() => setStatus("ready")}
+          onCanPlay={() => setStatus("ready")}
+          onPlaying={() => setStatus("ready")}
+          onError={() => setStatus("error")}
+        />
+      )}
+
+      {status === "loading" && (
+        <div
+          className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-white/10 to-transparent"
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061613] via-[#061613]/25 to-transparent" />
+
+      <div className="absolute left-5 top-5 grid size-11 place-items-center rounded-full border border-white/25 bg-black/25 text-lg backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:border-transparent group-hover:bg-[var(--accent)]">
+        <FiPlay className="translate-x-0.5" />
+      </div>
+
+      {status === "loading" && (
+        <div
+          className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[11px] font-bold text-white/85 backdrop-blur-md"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="size-3.5 animate-spin rounded-full border-2 border-white/25 border-t-[#8DE08C]" />
+          Memuat video...
+        </div>
+      )}
+
+      {status === "error" && (
+        <div
+          className="absolute right-5 top-5 flex items-center gap-2 rounded-full border border-amber-400/35 bg-[#071a18]/85 px-3 py-1.5 text-[11px] font-bold text-amber-200 backdrop-blur-md"
+          role="alert"
+        >
+          <FiVideoOff className="shrink-0 text-sm" />
+          <span>Pratinjau gagal</span>
+          <button
+            className="ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-black uppercase text-white transition hover:bg-white/25"
+            type="button"
+            onClick={handleRetry}
+          >
+            <FiRefreshCw className="text-[10px]" />
+            Ulangi
+          </button>
+        </div>
+      )}
+
+      <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
+        <span className="text-xs font-black uppercase tracking-wider text-[#8DE08C]">
+          {project.category} · {project.client}
+        </span>
+        <h2
+          className={`mt-3 max-w-2xl font-serif font-normal leading-none ${index === 0 ? "text-4xl md:text-6xl" : "text-4xl md:text-5xl"}`}
+        >
+          {project.title}
+        </h2>
+        <p className="mt-4 max-w-xl text-sm leading-7 text-white/70">
+          {project.description}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
+
 export default function Projects() {
+  const [activeFeaturedIndex, setActiveFeaturedIndex] = useState<number | null>(
+    null,
+  );
+
   return (
     <>
       <section className="px-6 pb-24 pt-28 lg:px-8">
@@ -157,47 +291,27 @@ export default function Projects() {
           />
           <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
             {featuredProjects.map((project, index) => (
-              <motion.article
-                className={`group relative overflow-hidden rounded-lg bg-[#071a18] text-white shadow-[var(--shadow)] ${index === 0 ? "min-h-[440px] lg:min-h-[560px]" : "min-h-[400px] lg:mt-16 lg:min-h-[496px]"}`}
-                key={project.client}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <video
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-                  src={project.video}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061613] via-[#061613]/25 to-transparent" />
-                <div className="absolute left-5 top-5 grid size-11 place-items-center rounded-full border border-white/25 bg-black/25 text-lg backdrop-blur-md">
-                  <FiPlay />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
-                  <span className="text-xs font-black uppercase tracking-wider text-[#8DE08C]">
-                    VR Interior · {project.client}
-                  </span>
-                  <h2
-                    className={`mt-3 max-w-2xl font-serif font-normal leading-none ${index === 0 ? "text-4xl md:text-6xl" : "text-4xl md:text-5xl"}`}
-                  >
-                    {project.title}
-                  </h2>
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-white/70">
-                    {project.description}
-                  </p>
-                </div>
-              </motion.article>
+              <FeaturedProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                onOpen={() => setActiveFeaturedIndex(index)}
+              />
             ))}
           </div>
         </div>
+
+        <VideoDemoModal
+          items={featuredProjects}
+          activeIndex={activeFeaturedIndex}
+          onClose={() => setActiveFeaturedIndex(null)}
+          onSelectIndex={setActiveFeaturedIndex}
+        />
       </section>
 
-      <section className="bg-[var(--bg-elevated)] px-6 py-24 lg:px-8">
+      <InteriorPortfolioSection />
+
+      <section className="border-t border-[var(--border)] bg-[var(--bg-primary)] px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             kicker="Portofolio Lainnya"

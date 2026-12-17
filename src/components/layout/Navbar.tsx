@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowRight, FiMenu, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo/logo-fafirus.png";
-import { useAuth } from "../../context/AuthContext";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
 const navItems = [
@@ -16,7 +15,6 @@ const navItems = [
 ];
 
 export function Navbar() {
-  const { isLoggedIn } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -69,12 +67,6 @@ export function Navbar() {
           </nav>
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <Link
-              className={`hidden items-center gap-2 rounded-lg border px-4 py-2 text-xs font-black uppercase no-underline transition hover:-translate-y-0.5 md:inline-flex ${isDarkHeroTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`}
-              to={isLoggedIn ? "/admin" : "/login"}
-            >
-              {isLoggedIn ? "Admin" : "Masuk"} <FiArrowRight />
-            </Link>
             <button
               className={`grid h-10 w-10 place-items-center rounded-lg border xl:hidden ${isDarkHeroTop ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"}`}
               type="button"
